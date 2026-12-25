@@ -1,7 +1,7 @@
-﻿// Writes the entry line to entry.txt
+// Writes the entry line to entry.txt
 const fs = require('node:fs');
 const path = require('node:path');
-const line = "Beginner Santal 33-inspired recipe (100 g batch): 8 g sandalwood EO, 4 g cardamom EO, 5 g iris absolute, 2 g violet leaf absolute, 6 g ambroxan, 4 g leather accord, 3 g papyrus EO, 5 g cedarwood EO, 63 g perfumer's alcohol (95% ethanol). Mix the base notes (sandalwood, cedarwood, leather, ambroxan) first, then the heart (iris, violet, papyrus), then the top (cardamom); stir gently for 2 minutes. Pour into a dark glass bottle, cap, and macerate 4 weeks in a cool dark cupboard, shaking once a day. Patch-test on your inner forearm and wait 24 hours before wider use.";
-const outputDir = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
+const line = "Beginner Santal 33-inspired perfume (100 g batch)\nBase: 6 g sandalwood EO, 3 g cedarwood EO, 2 g leather accord, 2 g ambroxan.\nHeart: 2.5 g iris (orris) absolute, 1.5 g papyrus EO, 1 g violet leaf absolute.\nTop: 2 g cardamom EO.\nAlcohol: 80 g perfumer's alcohol (95% ethanol). Total: 100 g.\nSteps: 1) Pour the base oils into a dark glass bottle and swirl gently. 2) Add the heart oils, then the cardamom. 3) Add the alcohol, cap, and shake for 1 minute. 4) Macerate 4 weeks in a cool dark cupboard, shaking once a day. 5) Patch-test on your inner forearm and wait 24 hours before wider use.";
+const outputDir = process.env.MAKEFUN_OUTPUT_DIR || '/output';
 fs.mkdirSync(outputDir, { recursive: true });
 fs.writeFileSync(path.join(outputDir, 'entry.txt'), line, 'utf8');
